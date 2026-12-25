@@ -48,7 +48,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -81,9 +81,62 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+} */
+
+:root {
+ /* Design-system palette */
+  --colors-white: #ffffff;
+  --colors-black: #000000;
+  --colors-blue-950: #10141e;
+  --colors-blue-900: #161d2f;
+  --colors-blue-500: #5a698f;
+  --colors-red-500: #fc4747;
+
+  /* Surfaces */
+  --background: var(--colors-blue-950);
+  --foreground: var(--colors-white);
+  --card: var(--colors-blue-900);
+  --card-foreground: var(--colors-white);
+  --popover: var(--colors-blue-900);
+  --popover-foreground: var(--colors-white);
+
+  /* Actions and states */
+  --primary: var(--colors-white);
+  --primary-foreground: var(--colors-blue-900);
+  --secondary: var(--colors-blue-900);
+  --secondary-foreground: var(--colors-white);
+  --muted: var(--colors-blue-900);
+  --muted-foreground: color-mix(in srgb, var(--colors-white) 50%, var(--colors-blue-900));
+  --accent: var(--colors-blue-500);
+  --accent-foreground: var(--colors-white);
+  --destructive: var(--colors-red-500);
+  --destructive-foreground: var(--colors-black);
+  --border: var(--colors-blue-500);
+  --input: var(--colors-blue-500);
+  --ring: var(--colors-white);
+
+  /* Chart colors: derived from the palette, not separate Figma tokens */
+  --chart-1: var(--colors-blue-500);
+  --chart-2: var(--colors-red-500);
+  --chart-3: color-mix(in srgb, var(--colors-blue-500) 55%, var(--colors-white));
+  --chart-4: color-mix(in srgb, var(--colors-red-500) 45%, var(--colors-white));
+  --chart-5: var(--colors-white);
+
+  /* Gives rounded-md a 6px radius if it uses calc(var(--radius) - 2px) */
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar: var(--colors-blue-900);
+  --sidebar-foreground: var(--colors-white);
+  --sidebar-primary: var(--colors-white);
+  --sidebar-primary-foreground: var(--colors-blue-900);
+  --sidebar-accent: var(--colors-blue-500);
+  --sidebar-accent-foreground: var(--colors-white);
+  --sidebar-border: var(--colors-blue-500);
+  --sidebar-ring: var(--colors-white);
 }
 
-.dark {
+/* .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -115,7 +168,7 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-}
+} */
 
 @layer base {
   * {
