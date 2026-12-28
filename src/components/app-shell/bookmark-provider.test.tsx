@@ -33,4 +33,16 @@ describe("BookmarkProvider", () => {
 
     expect(screen.getAllByRole("button", { name: "Beyond Earth saved" })).toHaveLength(2);
   });
+
+  it("hydrates bookmarks from the initial ids", () => {
+    render(
+      <BookmarkProvider initialBookmarkedIds={["Beyond Earth"]}>
+        <BookmarkProbe id="Beyond Earth" />
+      </BookmarkProvider>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Beyond Earth saved" }),
+    ).toBeInTheDocument();
+  });
 });

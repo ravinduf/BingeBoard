@@ -1,22 +1,22 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { Provider, useAtomValue, useSetAtom } from "jotai";
+import { useHydrateAtoms } from "jotai/utils";
+import type { ReactNode } from "react";
 
-import { toggleBookmarkIds } from "@/lib/shows";
+import { bookmarkedIdsAtom, toggleBookmarkAtom } from "@/lib/bookmark-atoms";
 
-type BookmarkContextValue = {
-  bookmarkedIds: Set<string>;
-  toggleBookmark: (id: string) => void;
-};
+function HydrateBookmarks({
+  initialBookmarkedIds,
+  children,
+}: {
+  initialBookmarkedIds: string[];
+  children: ReactNode;
+}) {
+  useHydrateAtoms([[bookmarkedIdsAtom, new Set(initialBookmarkedIds)]]);
 
-const BookmarkContext = createContext<BookmarkContextValue | null>(null);
+  return children;
+}
 
 export function BookmarkProvider({
   initialBookmarkedIds,
@@ -25,30 +25,18 @@ export function BookmarkProvider({
   initialBookmarkedIds: string[];
   children: ReactNode;
 }) {
-  const [bookmarkedIds, setBookmarkedIds] = useState(
-    () => new Set(initialBookmarkedIds),
-  );
-
-  const toggleBookmark = useCallback((id: string) => {
-    setBookmarkedIds((current) => toggleBookmarkIds(current, id));
-  }, []);
-
-  const value = useMemo(
-    () => ({ bookmarkedIds, toggleBookmark }),
-    [bookmarkedIds, toggleBookmark],
-  );
-
   return (
-    <BookmarkContext.Provider value={value}>{children}</BookmarkContext.Provider>
+    <Provider>
+      <HydrateBookmarks initialBookmarkedIds={initialBookmarkedIds}>
+        {children}
+      </HydrateBookmarks>
+    </Provider>
   );
 }
 
 export function useBookmarks() {
-  const context = useContext(BookmarkContext);
+  const bookmarkedIds = useAtomValue(bookmarkedIdsAtom);
+  const toggleBookmark = useSetAtom(toggleBookmarkAtom);
 
-  if (!context) {
-    throw new Error("useBookmarks must be used within BookmarkProvider");
-  }
-
-  return context;
+  return { bookmarkedIds, toggleBookmark };
 }
