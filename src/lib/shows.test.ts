@@ -4,6 +4,7 @@ import {
   getInitialBookmarkIds,
   getMovies,
   getShows,
+  getTvSeries,
   splitHomeShows,
   toggleBookmarkIds,
 } from "./shows";
@@ -33,6 +34,18 @@ describe("getMovies", () => {
     expect(movies[0]?.title).toBe("Beyond Earth");
     expect(movies.some((show) => show.title === "The Great Lands")).toBe(true);
     expect(movies.some((show) => show.category === "TV Series")).toBe(false);
+  });
+});
+
+describe("getTvSeries", () => {
+  it("returns only TV Series titles in catalog order", () => {
+    const series = getTvSeries(getShows());
+
+    expect(series).toHaveLength(14);
+    expect(series.every((show) => show.category === "TV Series")).toBe(true);
+    expect(series[0]?.title).toBe("Undiscovered Cities");
+    expect(series.some((show) => show.title === "The Diary")).toBe(true);
+    expect(series.some((show) => show.category === "Movie")).toBe(false);
   });
 });
 

@@ -55,6 +55,14 @@ describe("SearchBar", () => {
       screen.getByRole("searchbox", { name: "Search for movies" }),
     ).toBeInTheDocument();
   });
+
+  it("uses the TV Series search label when provided", () => {
+    render(<SearchBar label="Search for TV series" />);
+
+    expect(
+      screen.getByRole("searchbox", { name: "Search for TV series" }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("AppNav", () => {
@@ -87,6 +95,19 @@ describe("AppNav", () => {
     render(<AppNav />);
 
     expect(screen.getByRole("link", { name: "Movies" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("marks TV Series as the current page", () => {
+    pathname.mockReturnValue("/tv-series");
+    render(<AppNav />);
+
+    expect(screen.getByRole("link", { name: "TV Series" })).toHaveAttribute(
       "aria-current",
       "page",
     );

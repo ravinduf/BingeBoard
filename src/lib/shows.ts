@@ -78,6 +78,10 @@ export function getMovies(shows: Show[]) {
   return shows.filter((show) => show.category === "Movie");
 }
 
+export function getTvSeries(shows: Show[]) {
+  return shows.filter((show) => show.category === "TV Series");
+}
+
 export function toggleBookmarkIds(bookmarkedIds: Iterable<string>, id: string) {
   const next = new Set(bookmarkedIds);
 
