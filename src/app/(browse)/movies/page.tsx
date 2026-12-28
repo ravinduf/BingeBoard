@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 
+import { getMovies, getShows } from "@/lib/shows";
+
+import { MoviesCatalog } from "./movies-catalog";
+
 export const instant = false;
 
 export const metadata: Metadata = {
@@ -7,14 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function MoviesPage() {
-  return (
-    <section>
-      <h1 className="text-[20px] leading-[1.25] font-light tracking-[-0.3px] md:text-[32px] md:tracking-[-0.5px]">
-        Movies
-      </h1>
-      <p className="mt-4 text-[15px] font-light text-muted-foreground">
-        Movie titles will appear here.
-      </p>
-    </section>
-  );
+  return <MoviesCatalog shows={getMovies(getShows())} />;
 }

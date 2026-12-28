@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   getInitialBookmarkIds,
+  getMovies,
   getShows,
   splitHomeShows,
   toggleBookmarkIds,
@@ -20,6 +21,18 @@ describe("getShows", () => {
     expect(shows[0]?.thumbnail.trending?.small).toBe(
       "/assets/thumbnails/beyond-earth/trending/small.jpg",
     );
+  });
+});
+
+describe("getMovies", () => {
+  it("returns only Movie titles in catalog order", () => {
+    const movies = getMovies(getShows());
+
+    expect(movies).toHaveLength(15);
+    expect(movies.every((show) => show.category === "Movie")).toBe(true);
+    expect(movies[0]?.title).toBe("Beyond Earth");
+    expect(movies.some((show) => show.title === "The Great Lands")).toBe(true);
+    expect(movies.some((show) => show.category === "TV Series")).toBe(false);
   });
 });
 

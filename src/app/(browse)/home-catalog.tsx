@@ -1,27 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
+import { useBookmarks } from "@/components/app-shell/bookmark-provider";
 import { SearchBar } from "@/components/app-shell/search-bar";
 import { MainTileCard } from "@/components/tile-card/main-tile-card";
 import { SubTileCard } from "@/components/tile-card/sub-tile-card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import {
-  getInitialBookmarkIds,
-  splitHomeShows,
-  toggleBookmarkIds,
-  type Show,
-} from "@/lib/shows";
+import { splitHomeShows, type Show } from "@/lib/shows";
 
 export function HomeCatalog({ shows }: { shows: Show[] }) {
   const { trending, recommended } = useMemo(() => splitHomeShows(shows), [shows]);
-  const [bookmarkedIds, setBookmarkedIds] = useState(() =>
-    getInitialBookmarkIds(shows),
-  );
-
-  function handleBookmarkChange(id: string) {
-    setBookmarkedIds((current) => toggleBookmarkIds(current, id));
-  }
+  const { bookmarkedIds, toggleBookmark } = useBookmarks();
 
   return (
     <>
@@ -40,7 +30,7 @@ export function HomeCatalog({ shows }: { shows: Show[] }) {
                 key={show.id}
                 show={show}
                 bookmarked={bookmarkedIds.has(show.id)}
-                onBookmarkChange={() => handleBookmarkChange(show.id)}
+                onBookmarkChange={() => toggleBookmark(show.id)}
               />
             ))}
           </div>
@@ -59,7 +49,7 @@ export function HomeCatalog({ shows }: { shows: Show[] }) {
               key={show.id}
               show={show}
               bookmarked={bookmarkedIds.has(show.id)}
-              onBookmarkChange={() => handleBookmarkChange(show.id)}
+              onBookmarkChange={() => toggleBookmark(show.id)}
             />
           ))}
         </div>

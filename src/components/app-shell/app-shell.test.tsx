@@ -1,9 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppNav } from "./app-nav";
 import { SearchBar } from "./search-bar";
+
+const pathname = vi.fn(() => "/");
 
 vi.mock("next/image", () => ({
   default: ({
@@ -34,7 +36,7 @@ vi.mock("next/link", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/",
+  usePathname: () => pathname(),
 }));
 
 describe("SearchBar", () => {
@@ -45,9 +47,21 @@ describe("SearchBar", () => {
       screen.getByRole("searchbox", { name: "Search for movies or TV series" }),
     ).toBeInTheDocument();
   });
+
+  it("uses the Movies search label when provided", () => {
+    render(<SearchBar label="Search for movies" />);
+
+    expect(
+      screen.getByRole("searchbox", { name: "Search for movies" }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("AppNav", () => {
+  beforeEach(() => {
+    pathname.mockReturnValue("/");
+  });
+
   it("marks Home as the current page", () => {
     render(<AppNav />);
 
@@ -65,6 +79,19 @@ describe("AppNav", () => {
     expect(screen.getByRole("link", { name: "Bookmarked" })).toHaveAttribute(
       "href",
       "/bookmarks",
+    );
+  });
+
+  it("marks Movies as the current page", () => {
+    pathname.mockReturnValue("/movies");
+    render(<AppNav />);
+
+    expect(screen.getByRole("link", { name: "Movies" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
     );
   });
 });

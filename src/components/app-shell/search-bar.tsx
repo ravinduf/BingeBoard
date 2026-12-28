@@ -5,7 +5,11 @@ import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function SearchBar() {
+export function SearchBar({
+  label = "Search for movies or TV series",
+}: {
+  label?: string;
+}) {
   return (
     <form
       role="search"
@@ -21,13 +25,13 @@ export function SearchBar() {
         aria-hidden
       />
       <Label htmlFor="show-search" className="sr-only">
-        Search for movies or TV series
+        {label}
       </Label>
       <Input
         id="show-search"
         name="q"
         type="search"
-        placeholder="Search for movies or TV series"
+        placeholder={label}
         autoComplete="off"
         className="h-10 rounded-none border-0 bg-transparent px-0 text-base font-light text-foreground shadow-none placeholder:text-muted-foreground focus-visible:border-b focus-visible:border-foreground focus-visible:ring-0 md:h-12 md:text-2xl dark:bg-transparent"
       />
