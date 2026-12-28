@@ -10,6 +10,9 @@ import { SignInForm } from "./sign-in-form";
 const signInEmail = vi.fn();
 const useSession = vi.fn();
 
+const replace = vi.fn();
+const refresh = vi.fn();
+
 vi.mock("next/link", () => ({
   default: ({
     href,
@@ -25,6 +28,13 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    replace,
+    refresh,
+  }),
+}));
+
 vi.mock("@/lib/auth-client", () => ({
   authClient: {
     signIn: {
@@ -38,6 +48,8 @@ vi.mock("@/lib/auth-client", () => ({
 describe("SignInForm", () => {
   beforeEach(() => {
     signInEmail.mockReset();
+    replace.mockReset();
+    refresh.mockReset();
     useSession.mockReturnValue({ data: null, isPending: false });
   });
 
@@ -80,6 +92,9 @@ describe("SignInForm", () => {
         email: "user@example.com",
         password: "password123",
       });
+    });
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
     });
   });
 

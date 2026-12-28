@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +14,7 @@ import {
 import { FieldGroup } from "@/components/ui/field";
 import { authClient } from "@/lib/auth-client";
 import { mapAuthError } from "@/lib/auth-errors";
-import { SIGN_UP_PATH } from "@/lib/auth-redirect";
+import { getPostAuthRedirectPath, SIGN_UP_PATH } from "@/lib/auth-redirect";
 import { getFieldErrors, signInSchema } from "@/lib/auth-validation";
 
 import { AuthTextField } from "./auth-text-field";
@@ -24,13 +25,19 @@ import {
   authTitleClassName,
   authHeaderClassName,
 } from "./auth-styles";
-import { SignedInPanel } from "./signed-in-panel";
 
 export function SignInForm() {
+  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (session?.user) {
+      router.replace(getPostAuthRedirectPath());
+    }
+  }, [router, session]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +65,11 @@ export function SignInForm() {
 
       if (error) {
         setFormError(mapAuthError(error));
+        return;
       }
+
+      router.replace(getPostAuthRedirectPath());
+      router.refresh();
     } catch {
       setFormError("Unable to sign in right now. Please try again.");
     } finally {
@@ -66,18 +77,16 @@ export function SignInForm() {
     }
   }
 
-  if (isPending) {
+  if (isPending || session?.user) {
     return (
       <Card className={authCardClassName}>
         <CardContent>
-          <p className="text-[15px] font-light">Checking your session...</p>
+          <p className="text-[15px] font-light">
+            {session?.user ? "Taking you home..." : "Checking your session..."}
+          </p>
         </CardContent>
       </Card>
     );
-  }
-
-  if (session?.user) {
-    return <SignedInPanel email={session.user.email} />;
   }
 
   return (
