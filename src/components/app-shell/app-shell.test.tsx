@@ -63,6 +63,14 @@ describe("SearchBar", () => {
       screen.getByRole("searchbox", { name: "Search for TV series" }),
     ).toBeInTheDocument();
   });
+
+  it("uses the Bookmarked search label when provided", () => {
+    render(<SearchBar label="Search for bookmarked shows" />);
+
+    expect(
+      screen.getByRole("searchbox", { name: "Search for bookmarked shows" }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("AppNav", () => {
@@ -108,6 +116,19 @@ describe("AppNav", () => {
     render(<AppNav />);
 
     expect(screen.getByRole("link", { name: "TV Series" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("marks Bookmarked as the current page", () => {
+    pathname.mockReturnValue("/bookmarks");
+    render(<AppNav />);
+
+    expect(screen.getByRole("link", { name: "Bookmarked" })).toHaveAttribute(
       "aria-current",
       "page",
     );
